@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harita & Shri Gay - Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headers, Montserrat for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ed',
+                            200: '#f4ebcf',
+                            300: '#edd9a3',
+                            400: '#e2be6c',
+                            500: '#d4a345',
+                            600: '#b88432',
+                            700: '#946324',
+                            800: '#744a1f',
+                            900: '#5c3a1a',
+                        },
+                        rose: {
+                            950: '#2e0f15',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1.2s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            overflow-x: hidden;
+        }
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4a345;
+            border-radius: 10px;
+        }
+        /* Shimmer effects for premium wedding buttons */
+        .btn-gold-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.13) 77%,
+                rgba(255,255,255,0.5) 92%,
+                rgba(255,255,255,0.0) 100%
+            );
+            transform: rotate(30deg);
+            transition: transform 0.5s ease;
+        }
+        .btn-gold-shimmer:hover::after {
+            transform: translate(50%, 50%) rotate(30deg);
+        }
+        /* Scratch card container style */
+        .scratch-container {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 selection:bg-gold-200">
+
+    <!-- Canvas for Floating Rose Petals / Flower Confetti -->
+    <canvas id="petalCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Floating Audio Toggle Button -->
+    <button id="musicToggleBtn" class="fixed bottom-6 right-6 z-50 bg-gold-600 hover:bg-gold-500 text-white p-4 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center border-2 border-gold-300 animate-float" aria-label="Toggle Wedding Music">
+        <span id="musicIcon" class="text-xl"><i class="fas fa-music"></i></span>
+    </button>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-4xl bg-white/85 backdrop-blur-md py-3 px-6 rounded-full shadow-lg border border-gold-100 flex justify-between items-center transition-all duration-300">
+        <a href="#hero" class="font-cursive text-2xl md:text-3xl text-gold-600 font-bold hover:scale-105 transition-transform">H & S</a>
+        <div class="hidden md:flex space-x-6 text-sm font-semibold tracking-wider text-stone-600">
+            <a href="#scratch-invitation" class="hover:text-gold-600 transition-colors">Invitation</a>
+            <a href="#countdown" class="hover:text-gold-600 transition-colors">Countdown</a>
+            <a href="#story" class="hover:text-gold-600 transition-colors">Our Story</a>
+            <a href="#events" class="hover:text-gold-600 transition-colors">Events</a>
+            <a href="#rsvp" class="hover:text-gold-600 transition-colors">RSVP</a>
+            <a href="#guestbook" class="hover:text-gold-600 transition-colors">Guestbook</a>
+        </div>
+        <a href="#rsvp" class="bg-gold-600 hover:bg-gold-700 text-white px-5 py-2 rounded-full text-xs font-semibold tracking-widest uppercase shadow btn-gold-shimmer">RSVP Now</a>
+    </nav>
+
+    <!-- Hero / Intro Banner -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center px-4 pt-20 overflow-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-50/60 via-stone-50 to-amber-100/40">
+        <!-- Elegant Frame / Background Graphic -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
+            <svg class="w-[80vw] h-[80vw] max-w-4xl max-h-4xl text-gold-700" fill="currentColor" viewBox="0 0 100 100">
+                <path d="M50 0 C75 0, 100 25, 100 50 C100 75, 75 100, 50 100 C25 100, 0 75, 0 50 C0 25, 25 0, 50 0 Z M50 5 C25 5, 5 25, 5 50 C5 75, 25 95, 50 95 C75 95, 95 75, 95 50 C95 25, 75 5, 50 5 Z"/>
+            </svg>
+        </div>
+
+        <div class="text-center z-10 max-w-3xl px-4 animate-fade-in-up">
+            <span class="text-xs md:text-sm font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-4">We Are Getting Married</span>
+            <h1 class="font-cursive text-6xl md:text-8xl lg:text-9xl text-stone-800 my-2 leading-none hover:scale-105 transition-transform duration-500">
+                Harita <span class="text-gold-500 block md:inline font-light font-serif text-3xl md:text-6xl mx-2">&</span> Shri Gay
+            </h1>
+            <div class="w-24 h-[1px] bg-gold-400 mx-auto my-6 relative">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 text-gold-500 bg-white px-2">
+                    <i class="fa-solid fa-heart animate-pulse"></i>
+                </div>
+            </div>
+            <p class="font-serif italic text-lg md:text-2xl text-stone-600 mb-8 max-w-xl mx-auto leading-relaxed">
+                "Two souls with but a single thought, two hearts that beat as one."
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#scratch-invitation" class="w-full sm:w-auto px-8 py-3.5 bg-gold-600 hover:bg-gold-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all tracking-wider text-sm uppercase btn-gold-shimmer">
+                    <i class="fa-solid fa-sparkles mr-2"></i> Scratch Invitation
+                </a>
+                <a href="#events" class="w-full sm:w-auto px-8 py-3.5 border border-gold-500 text-gold-700 hover:bg-gold-50 font-semibold rounded-full shadow-sm transition-all tracking-wider text-sm uppercase">
+                    View Schedule
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-70 animate-bounce">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Scroll Down</span>
+            <i class="fa-solid fa-chevron-down text-gold-600"></i>
+        </div>
+    </section>
+
+    <!-- Interactive Scratch Invitation -->
+    <section id="scratch-invitation" class="py-20 px-4 bg-stone-50 relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Interactive Experience</span>
+            <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-4">Scratch to Reveal</h2>
+            <p class="text-stone-600 max-w-md mx-auto mb-12 text-sm md:text-base leading-relaxed">
+                A special moment deserves a playful reveal. Use your mouse or finger to scratch off the golden plate below and reveal our big secret!
+            </p>
+
+            <!-- Scratch Card Container Wrapper -->
+            <div class="relative w-full max-w-lg mx-auto bg-white rounded-2xl shadow-2xl border border-gold-200/50 p-6 md:p-8 overflow-hidden scratch-container">
+                <!-- Underneath content: The Real Wedding Invitation Card -->
+                <div id="invitationContent" class="opacity-30 blur-sm scale-95 transition-all duration-700 select-none pointer-events-none text-center flex flex-col justify-center items-center py-8">
+                    <img src="https://placehold.co/100x100/fcf8f0/d4a345?text=H+S" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><path fill=\'%23d4a345\' d=\'M50 15 L80 45 L50 75 L20 45 Z\'/><path fill=\'%23fff\' d=\'M50 30 L65 45 L50 60 L35 45 Z\'/></svg>'" class="w-20 h-20 mb-4 rounded-full border border-gold-300 shadow p-1" alt="Monogram logo">
+                    <span class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">Save The Date</span>
+                    <h3 class="font-cursive text-4xl text-stone-800 my-2">Harita & Shri Gay</h3>
+                    <p class="text-stone-500 text-xs uppercase tracking-wider mb-4">Are getting married in</p>
+                    
+                    <div class="bg-gold-50/80 border border-gold-200 rounded-xl px-6 py-4 my-2 max-w-xs mx-auto">
+                        <span class="block text-2xl font-serif font-bold text-gold-700">19th November 2026</span>
+                        <span class="block text-xs uppercase tracking-[0.15em] text-stone-600 mt-1">Thursday</span>
+                    </div>
+
+                    <div class="mt-4 text-stone-600 space-y-1 text-sm">
+                        <p class="font-semibold text-stone-800"><i class="fa-solid fa-location-dot text-gold-600 mr-1.5"></i> Mumbai, India</p>
+                        <p class="text-xs text-stone-500">The Taj Mahal Palace, Colaba</p>
+                    </div>
+
+                    <div class="mt-6 border-t border-dashed border-gold-200 pt-4 w-full">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-700 font-bold">Official Invitation to Follow</span>
+                    </div>
+                </div>
+
+                <!-- Canvas for scratching -->
+                <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full cursor-pointer z-20 rounded-2xl touch-none"></canvas>
+                
+                <!-- Complete Indicator Badge -->
+                <div id="scratchCompleteBadge" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs px-3 py-1.5 rounded-full z-30 font-semibold animate-pulse shadow-md items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Revealed!
+                </div>
+            </div>
+
+            <!-- Scratch Guide Instructions -->
+            <div id="scratchGuide" class="mt-6 text-sm font-semibold text-gold-700 animate-pulse">
+                <i class="fa-solid fa-hand-pointer mr-2"></i> Scratch above to reveal details (Drag/Swipe)
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Timer Section -->
+    <section id="countdown" class="py-16 bg-gradient-to-br from-rose-950 to-stone-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-gold-900/10 via-transparent to-transparent"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 px-4">
+            <span class="text-xs font-semibold tracking-[0.3em] text-gold-400 uppercase block mb-3">Counting Down To Forever</span>
+            <h2 class="font-serif text-3xl md:text-5xl mb-12">The Big Day Awaits</h2>
+            
+            <!-- Timer Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto mb-10">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-lg transform hover:scale-105 transition-all">
+                    <span id="days" class="block font-serif text-4xl md:text-6xl text-gold-300 font-bold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">Days</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-lg transform hover:scale-105 transition-all">
+                    <span id="hours" class="block font-serif text-4xl md:text-6xl text-gold-300 font-bold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">Hours</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-lg transform hover:scale-105 transition-all">
+                    <span id="minutes" class="block font-serif text-4xl md:text-6xl text-gold-300 font-bold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">Minutes</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-lg transform hover:scale-105 transition-all">
+                    <span id="seconds" class="block font-serif text-4xl md:text-6xl text-gold-300 font-bold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Date Label inside timer -->
+            <p class="text-gold-300 font-serif italic text-lg md:text-xl">
+                November 19th, 2026 • Mumbai, MH
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="py-24 px-4 bg-gold-50/50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Our Journey</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-4">How We Met & Fell In Love</h2>
+                <div class="w-16 h-[1px] bg-gold-500 mx-auto"></div>
+            </div>
+
+            <!-- Vertical Timeline/Cards Layout -->
+            <div class="relative border-l-2 border-dashed border-gold-300 mx-auto max-w-3xl pl-6 md:pl-10 space-y-12">
+                
+                <!-- Chapter 1 -->
+                <div class="relative group">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1 bg-gold-600 border-4 border-white w-6 h-6 rounded-full group-hover:scale-125 transition-all shadow"></div>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-stone-100 hover:shadow-xl hover:border-gold-300/50 transition-all duration-300">
+                        <span class="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">June 2022</span>
+                        <h3 class="font-serif text-xl md:text-2xl text-stone-800 mb-3"><i class="fa-solid fa-mug-hot mr-2 text-gold-500"></i> The First Meeting</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            It all began with a casual coffee catch-up that turned into a six-hour conversation. Under the warm monsoon rains of Mumbai, we discovered our shared madness for filter coffee, retro vinyls, and long walks on Marine Drive.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="relative group">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1 bg-gold-600 border-4 border-white w-6 h-6 rounded-full group-hover:scale-125 transition-all shadow"></div>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-stone-100 hover:shadow-xl hover:border-gold-300/50 transition-all duration-300">
+                        <span class="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">October 2024</span>
+                        <h3 class="font-serif text-xl md:text-2xl text-stone-800 mb-3"><i class="fa-solid fa-heart-pulse mr-2 text-gold-500"></i> Poping the Question</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            On an elegant sunset cruise sailing around the iconic Gateway of India, Harita dropped to one knee. With the Mumbai skyline glittering like a thousand stars, Shri Gay whispered a beautiful "Yes!".
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="relative group">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1 bg-gold-600 border-4 border-white w-6 h-6 rounded-full group-hover:scale-125 transition-all shadow"></div>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-stone-100 hover:shadow-xl hover:border-gold-300/50 transition-all duration-300">
+                        <span class="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">Now</span>
+                        <h3 class="font-serif text-xl md:text-2xl text-stone-800 mb-3"><i class="fa-solid fa-gem mr-2 text-gold-500"></i> The Next Chapter</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            And now, we are counting down the days to start our ultimate adventure together. We are thrilled to celebrate this union surrounded by the love and support of our incredible family and friends!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Schedule Section -->
+    <section id="events" class="py-24 px-4 bg-stone-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Celebrate With Us</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-4">The Wedding Festivities</h2>
+                <p class="text-stone-600 max-w-md mx-auto text-sm">Join us across various traditional ceremonies to celebrate our unions.</p>
+                <div class="w-16 h-[1px] bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Event Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Event 1: Haldi & Mehendi -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gold-100 hover:border-gold-400 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- High Quality Placeholder representing vibrant Mehendi yellow theme -->
+                        <div class="h-48 bg-amber-400 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-wand-magic-sparkles text-6xl opacity-30"></i>
+                            <div class="absolute bottom-4 left-4 bg-white/95 text-stone-800 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-widest">
+                                Haldi & Mehendi
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-gold-600 tracking-wider block mb-1">Nov 18, 2026 • 10:00 AM onwards</span>
+                            <h3 class="font-serif text-xl text-stone-800 mb-3">Yellow Blooms & Henna Tunes</h3>
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Get ready to be covered in golden turmeric pastes, intricate henna patterns, and continuous energetic acoustic tracks!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-stone-100 flex justify-between items-center text-xs">
+                        <span class="text-stone-500 uppercase tracking-widest"><i class="fa-solid fa-shirt mr-1"></i> Dress: Sunshine Yellow</span>
+                        <a href="https://maps.google.com" target="_blank" class="text-gold-600 font-bold hover:underline">Get Directions <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 2: Wedding Muhurtham -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gold-200 ring-2 ring-gold-400/20 hover:border-gold-500 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between transform -translate-y-2 md:-translate-y-4">
+                    <div>
+                        <div class="h-48 bg-rose-800 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-dove text-6xl opacity-30"></i>
+                            <div class="absolute bottom-4 left-4 bg-gold-500 text-white font-bold px-3 py-1 rounded-full text-xs uppercase tracking-widest">
+                                The Wedding
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-gold-600 tracking-wider block mb-1">Nov 19, 2026 • 09:30 AM</span>
+                            <h3 class="font-serif text-xl text-stone-900 mb-3">The Sacred Vows (Muhurtham)</h3>
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Witness the grand traditional ceremony, exchange of divine floral garlands, and the holy steps around the sacred fire.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-stone-100 flex justify-between items-center text-xs">
+                        <span class="text-stone-500 uppercase tracking-widest"><i class="fa-solid fa-shirt mr-1"></i> Dress: Royal Traditional</span>
+                        <a href="https://maps.google.com" target="_blank" class="text-gold-600 font-bold hover:underline">Get Directions <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 3: Reception -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gold-100 hover:border-gold-400 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-stone-800 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-champagne-glasses text-6xl opacity-30"></i>
+                            <div class="absolute bottom-4 left-4 bg-white/95 text-stone-800 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-widest">
+                                Dinner Reception
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-gold-600 tracking-wider block mb-1">Nov 19, 2026 • 07:00 PM onwards</span>
+                            <h3 class="font-serif text-xl text-stone-800 mb-3">The Reception & Grand Dinner</h3>
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Join us for an unforgettable evening of live jazz, delicious multi-cuisine banquets, cocktails, and family dances.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-stone-100 flex justify-between items-center text-xs">
+                        <span class="text-stone-500 uppercase tracking-widest"><i class="fa-solid fa-shirt mr-1"></i> Dress: Tuxedos & Gowns</span>
+                        <a href="https://maps.google.com" target="_blank" class="text-gold-600 font-bold hover:underline">Get Directions <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Details section with beautifully mapped cards -->
+    <section id="venue" class="py-20 px-4 bg-white border-t border-gold-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Location Guide</span>
+            <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-6">The Taj Mahal Palace</h2>
+            <p class="text-stone-600 max-w-xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
+                Overlooking the majestic Arabian Sea, this historic 5-star destination in Mumbai serves as the glorious backdrop to our romantic vows.
+            </p>
+
+            <div class="bg-gold-50/50 rounded-2xl p-6 border border-gold-200/50 shadow-md grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-left max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <h3 class="font-serif text-xl text-stone-800 font-bold">Venue Highlights</h3>
+                    <ul class="space-y-2 text-sm text-stone-600">
+                        <li><i class="fa-solid fa-square-check text-gold-500 mr-2"></i> Free valet parking for guests.</li>
+                        <li><i class="fa-solid fa-square-check text-gold-500 mr-2"></i> Close proximity to Airport (30 mins).</li>
+                        <li><i class="fa-solid fa-square-check text-gold-500 mr-2"></i> Spectacular views of Gateway of India.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="https://maps.google.com" target="_blank" class="inline-block bg-stone-900 hover:bg-stone-800 text-white text-xs tracking-widest font-semibold px-6 py-3 rounded-full uppercase transition shadow btn-gold-shimmer">
+                            <i class="fa-solid fa-route mr-2"></i> View Route Map
+                        </a>
+                    </div>
+                </div>
+                <!-- Mini visual map representation -->
+                <div class="relative h-48 bg-stone-200 rounded-xl overflow-hidden shadow-inner flex flex-col justify-center items-center text-center p-4">
+                    <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-70"></div>
+                    <div class="z-10">
+                        <i class="fa-solid fa-location-crosshairs text-gold-600 text-4xl animate-pulse mb-2"></i>
+                        <p class="font-serif font-bold text-stone-800">Apollo Bandar, Colaba</p>
+                        <p class="text-xs text-stone-500">Mumbai, Maharashtra 400001</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="py-24 px-4 bg-stone-50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Kindly Respond</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-4">Will You Attend?</h2>
+                <p class="text-stone-600 text-sm max-w-sm mx-auto">Please RSVP by October 1st, 2026, so we can organize the arrangements accordingly.</p>
+                <div class="w-16 h-[1px] bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Custom Notification Card instead of alert() -->
+            <div id="rsvpToast" class="hidden max-w-lg mx-auto mb-6 bg-emerald-50 border border-emerald-300 rounded-xl p-4 text-emerald-800 flex items-center justify-between shadow-sm animate-fade-in-up">
+                <div class="flex items-center gap-3 text-sm font-semibold">
+                    <i class="fa-solid fa-circle-check text-xl text-emerald-500"></i>
+                    <span id="rsvpToastMsg">Thank you! Your RSVP has been received.</span>
+                </div>
+                <button onclick="document.getElementById('rsvpToast').style.display='none'" class="text-emerald-500 hover:text-emerald-700 font-bold text-lg">&times;</button>
+            </div>
+
+            <!-- RSVP Form Container -->
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-xl border border-gold-200/40 relative">
+                <form id="rsvpForm" class="space-y-6">
+                    <!-- Name Row -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-2" for="firstName">Your Name</label>
+                            <input type="text" id="firstName" required class="w-full bg-stone-50 border border-stone-200 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 outline-none rounded-xl px-4 py-3 text-stone-800 transition text-sm" placeholder="Enter full name">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-2" for="email">Email Address</label>
+                            <input type="email" id="email" required class="w-full bg-stone-50 border border-stone-200 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 outline-none rounded-xl px-4 py-3 text-stone-800 transition text-sm" placeholder="name@domain.com">
+                        </div>
+                    </div>
+
+                    <!-- Attendance Radio -->
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-3">Attendance Status</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="border-2 border-stone-100 hover:border-gold-300 cursor-pointer rounded-xl p-4 flex items-center gap-3 transition-all">
+                                <input type="radio" name="attendance" value="yes" checked class="text-gold-600 focus:ring-gold-500">
+                                <span class="text-sm font-medium text-stone-700">Joyfully Accepts</span>
+                            </label>
+                            <label class="border-2 border-stone-100 hover:border-gold-300 cursor-pointer rounded-xl p-4 flex items-center gap-3 transition-all">
+                                <input type="radio" name="attendance" value="no" class="text-gold-600 focus:ring-gold-500">
+                                <span class="text-sm font-medium text-stone-700">Regretfully Declines</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Food and Guests -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-2" for="guests">Number of Guests</label>
+                            <select id="guests" class="w-full bg-stone-50 border border-stone-200 focus:border-gold-500 outline-none rounded-xl px-4 py-3 text-stone-800 transition text-sm">
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-2" for="mealPref">Meal Preference</label>
+                            <select id="mealPref" class="w-full bg-stone-50 border border-stone-200 focus:border-gold-500 outline-none rounded-xl px-4 py-3 text-stone-800 transition text-sm">
+                                <option value="veg">Vegetarian (Traditional)</option>
+                                <option value="nonveg">Non-Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Restrictions -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-2" for="notes">Special Notes / Allergies</label>
+                        <textarea id="notes" rows="3" class="w-full bg-stone-50 border border-stone-200 focus:border-gold-500 outline-none rounded-xl px-4 py-3 text-stone-800 transition text-sm resize-none" placeholder="Let us know if you need wheelchair access, have allergies, etc..."></textarea>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full md:w-auto px-12 py-4 bg-gold-600 hover:bg-gold-700 text-white font-bold rounded-full tracking-widest uppercase text-xs shadow-lg hover:shadow-xl transition-all btn-gold-shimmer">
+                            Submit RSVP
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Mock RSVP List Dashboard so user can view submissions in real-time -->
+            <div class="mt-12 bg-white/60 p-6 rounded-2xl border border-gold-200/30">
+                <h3 class="font-serif text-lg font-bold text-stone-800 mb-4 flex items-center justify-between">
+                    <span>Active RSVP Responses (Live Mock)</span>
+                    <span id="responseCount" class="bg-gold-200 text-gold-800 text-xs px-2.5 py-1 rounded-full font-sans font-bold">1 Attendee</span>
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-stone-600">
+                        <thead>
+                            <tr class="border-b border-gold-100 text-xs uppercase tracking-wider text-stone-500">
+                                <th class="pb-2">Name</th>
+                                <th class="pb-2">Status</th>
+                                <th class="pb-2">Guests</th>
+                                <th class="pb-2">Meal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rsvpTableBody" class="divide-y divide-gold-50">
+                            <!-- Live updates inserted dynamically -->
+                            <tr class="text-stone-700">
+                                <td class="py-2.5 font-medium">Rajesh & Suman Kumar</td>
+                                <td class="py-2.5"><span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-semibold">Accepts</span></td>
+                                <td class="py-2.5">2</td>
+                                <td class="py-2.5 capitalize">Vegetarian</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook Section -->
+    <section id="guestbook" class="py-24 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-semibold tracking-[0.3em] text-gold-600 uppercase block mb-2">Wishes Registry</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mb-4">Leave Your Blessings</h2>
+                <p class="text-stone-600 text-sm max-w-sm mx-auto">Can't wait to hear your kind words! Your wishes will be displayed on our memory wall.</p>
+                <div class="w-16 h-[1px] bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Submit Wish Form -->
+                <div class="md:col-span-1 bg-gold-50/50 p-6 rounded-2xl border border-gold-200/50 h-fit">
+                    <h3 class="font-serif text-lg text-stone-800 font-bold mb-4">Write a Blessing</h3>
+                    <form id="wishForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-1" for="wishName">Your Name</label>
+                            <input type="text" id="wishName" required class="w-full bg-white border border-stone-200 focus:border-gold-500 outline-none rounded-xl px-4 py-2.5 text-stone-800 text-sm transition" placeholder="e.g. Aunt Priya">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-stone-600 font-semibold mb-1" for="wishMessage">Your Blessings</label>
+                            <textarea id="wishMessage" required rows="4" class="w-full bg-white border border-stone-200 focus:border-gold-500 outline-none rounded-xl px-4 py-2.5 text-stone-800 text-sm transition resize-none" placeholder="We wish you both endless laughters..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold transition shadow btn-gold-shimmer">
+                            Post Wish
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Wishes Feed List -->
+                <div class="md:col-span-2 space-y-4">
+                    <h3 class="font-serif text-lg text-stone-800 font-bold mb-4 flex items-center gap-2">
+                        <span>Memory Wall</span>
+                        <i class="fa-solid fa-heart-pulse text-gold-500 animate-pulse text-xs"></i>
+                    </h3>
+                    <div id="wishesContainer" class="space-y-4 max-h-[420px] overflow-y-auto pr-2">
+                        <!-- Default placeholder wish cards -->
+                        <div class="bg-white p-5 rounded-xl border border-stone-100 shadow-sm">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-stone-800 text-sm">Mahesh & Neeta Patel</h4>
+                                <span class="text-[10px] text-stone-400">Just now</span>
+                            </div>
+                            <p class="text-stone-600 text-xs leading-relaxed">
+                                "Wishing you both a lifetime of happiness, beautiful moments, and boundless love. Mumbai is waiting to cheer you on!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-stone-900 text-white/90 py-16 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h2 class="font-cursive text-5xl md:text-7xl text-gold-400 mb-4">Harita & Shri Gay</h2>
+            <p class="font-serif italic text-stone-400 mb-8 max-w-sm mx-auto text-sm md:text-base">
+                "Together is a beautiful place to be."
+            </p>
+            
+            <div class="w-24 h-[1px] bg-gold-500/30 mx-auto mb-8"></div>
+            
+            <div class="text-xs text-stone-500 space-y-1">
+                <p>Website designed for the celebration of Harita and Shri Gay.</p>
+                <p>&copy; 2026. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Core Web Audio API Sound Generator for Ambient Harp/Lullaby & Scratch Success Chime
+        let audioContext = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+
+        // Sound Synthesis helper functions
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playRomanticChime() {
+            initAudio();
+            const now = audioContext.currentTime;
+            const chimeNotes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            chimeNotes.forEach((freq, index) => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + index * 0.1);
+                
+                gain.gain.setValueAtTime(0, now + index * 0.1);
+                gain.gain.linearRampToValueAtTime(0.15, now + index * 0.1 + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.1 + 0.8);
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start(now + index * 0.1);
+                osc.stop(now + index * 0.1 + 0.9);
+            });
+        }
+
+        function playAmbientMelody() {
+            initAudio();
+            let step = 0;
+            // A major chord arpeggio for relaxing, premium backdrop
+            const notes = [220.00, 277.18, 329.63, 440.00, 554.37, 659.25]; // A3, C#4, E4, A4, C#5, E5
+            
+            melodyInterval = setInterval(() => {
+                const now = audioContext.currentTime;
+                const note = notes[step % notes.length];
+                
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(note, now);
+                
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start(now);
+                osc.stop(now + 2.1);
+                
+                step++;
+            }, 800);
+        }
+
+        // Toggle Audio controls
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicIcon = document.getElementById('musicIcon');
+
+        musicToggleBtn.addEventListener('click', () => {
+            initAudio();
+            if (isMusicPlaying) {
+                clearInterval(melodyInterval);
+                isMusicPlaying = false;
+                musicIcon.innerHTML = '<i class="fas fa-play"></i>';
+                musicToggleBtn.classList.remove('animate-spin');
+            } else {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                playAmbientMelody();
+                isMusicPlaying = true;
+                musicIcon.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+        });
+
+        // Countdown Timer Engine
+        const targetDate = new Date('November 19, 2026 09:30:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Canvas Rose Petals Falling Animation System
+        const petalCanvas = document.getElementById('petalCanvas');
+        const ctxPetal = petalCanvas.getContext('2d');
+
+        let petals = [];
+        function resizePetalCanvas() {
+            petalCanvas.width = window.innerWidth;
+            petalCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePetalCanvas);
+        resizePetalCanvas();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * petalCanvas.width;
+                this.y = Math.random() * -petalCanvas.height;
+                this.r = Math.random() * 4 + 4;
+                this.d = Math.random() * petalCanvas.height;
+                this.speedX = Math.random() * 1.5 - 0.5;
+                this.speedY = Math.random() * 1.2 + 0.8;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.angle = Math.random() * 360;
+                this.spinSpeed = Math.random() * 2 - 1;
+            }
+
+            draw() {
+                ctxPetal.save();
+                ctxPetal.translate(this.x, this.y);
+                ctxPetal.rotate((this.angle * Math.PI) / 180);
+                // Create elegant soft rose petal colors
+                ctxPetal.fillStyle = `rgba(212, 163, 69, ${this.opacity})`; // Gold-ish petals
+                if (Math.random() > 0.5) {
+                    ctxPetal.fillStyle = `rgba(219, 39, 119, ${this.opacity})`; // Rose petal pink-ish
+                }
+                ctxPetal.beginPath();
+                ctxPetal.ellipse(0, 0, this.r, this.r * 1.5, 0, 0, 2 * Math.PI);
+                ctxPetal.fill();
+                ctxPetal.restore();
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.angle += this.spinSpeed;
+
+                if (this.y > petalCanvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * petalCanvas.width;
+                }
+            }
+        }
+
+        function createPetals() {
+            for (let i = 0; i < 40; i++) {
+                petals.push(new Petal());
+            }
+        }
+
+        function animatePetals() {
+            ctxPetal.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+            petals.forEach(p => {
+                p.draw();
+                p.update();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+        createPetals();
+        animatePetals();
+
+        // Interactive Canvas Scratch Card Engine
+        const canvas = document.getElementById('scratchCanvas');
+        const canvasCtx = canvas.getContext('2d');
+        const container = canvas.parentElement;
+        const invitationContent = document.getElementById('invitationContent');
+        const scratchGuide = document.getElementById('scratchGuide');
+        const badge = document.getElementById('scratchCompleteBadge');
+
+        let isScratching = false;
+        let scratchPercentage = 0;
+        let hasTriggeredSuccess = false;
+
+        function resizeCanvas() {
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+            if (!hasTriggeredSuccess) {
+                drawGoldOverlay();
+            }
+        }
+
+        function drawGoldOverlay() {
+            // Elegant Metallic Gold Pattern on scratchcard
+            const grad = canvasCtx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#e2be6c');
+            grad.addColorStop(0.3, '#f5e4bc');
+            grad.addColorStop(0.5, '#d4a345');
+            grad.addColorStop(0.7, '#e2be6c');
+            grad.addColorStop(1, '#b88432');
+            canvasCtx.fillStyle = grad;
+            canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Add fine glitter pattern
+            for (let i = 0; i < 400; i++) {
+                canvasCtx.fillStyle = 'rgba(255,255,255,0.4)';
+                canvasCtx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 1.5, 1.5);
+            }
+
+            // Draw border & text elements
+            canvasCtx.strokeStyle = 'rgba(255,255,255,0.4)';
+            canvasCtx.lineWidth = 3;
+            canvasCtx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+            canvasCtx.font = 'normal bold 12px Montserrat';
+            canvasCtx.fillStyle = '#5c3a1a';
+            canvasCtx.textAlign = 'center';
+            canvasCtx.fillText('EXCLUSIVE INVITATION', canvas.width / 2, canvas.height / 2 - 30);
+
+            canvasCtx.font = 'normal 45px Great Vibes';
+            canvasCtx.fillStyle = '#ffffff';
+            canvasCtx.fillText('Harita & Shri Gay', canvas.width / 2, canvas.height / 2 + 15);
+
+            canvasCtx.font = 'normal 10px Montserrat';
+            canvasCtx.fillStyle = '#5c3a1a';
+            canvasCtx.fillText('SCRATCH WITH MOUSE OR FINGER TO REVEAL', canvas.width / 2, canvas.height / 2 + 45);
+        }
+
+        // Setup pointer events (Touch + Mouse compliant)
+        function getPointerPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function scratch(e) {
+            if (!isScratching || hasTriggeredSuccess) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+
+            canvasCtx.globalCompositeOperation = 'destination-out';
+            canvasCtx.beginPath();
+            canvasCtx.arc(pos.x, pos.y, 25, 0, Math.PI * 2);
+            canvasCtx.fill();
+
+            checkScratchPercentage();
+        }
+
+        function checkScratchPercentage() {
+            if (hasTriggeredSuccess) return;
+            // Downsample pixel check to save resources
+            const imgData = canvasCtx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imgData.data;
+            let transparentCount = 0;
+
+            for (let i = 3; i < pixels.length; i += 4 * 16) {
+                if (pixels[i] === 0) {
+                    transparentCount++;
+                }
+            }
+
+            const totalSampled = pixels.length / (4 * 16);
+            scratchPercentage = (transparentCount / totalSampled) * 100;
+
+            if (scratchPercentage > 55) {
+                triggerRevealSuccess();
+            }
+        }
+
+        function triggerRevealSuccess() {
+            hasTriggeredSuccess = true;
+            canvas.style.transition = 'opacity 0.8s ease';
+            canvas.style.opacity = '0';
+            
+            // Remove blur and restore scale to real card
+            invitationContent.classList.remove('opacity-30', 'blur-sm', 'scale-95');
+            invitationContent.classList.add('opacity-100', 'scale-100');
+            scratchGuide.classList.add('hidden');
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+
+            // Play celebratory chime sound synthesized natively
+            playRomanticChime();
+
+            // Fire confetti burst!
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#d4a345', '#f5e4bc', '#db2777', '#fdfbf7']
+            });
+
+            // Automatically remove scratch canvas from DOM after fade finishes
+            setTimeout(() => {
+                canvas.remove();
+            }, 800);
+        }
+
+        // Bind Canvas scratch events
+        canvas.addEventListener('mousedown', (e) => { isScratching = true; scratch(e); });
+        window.addEventListener('mouseup', () => { isScratching = false; });
+        canvas.addEventListener('mousemove', scratch);
+
+        canvas.addEventListener('touchstart', (e) => { isScratching = true; scratch(e); });
+        canvas.addEventListener('touchend', () => { isScratching = false; });
+        canvas.addEventListener('touchmove', scratch);
+
+        // Local RSVP Management Logic
+        const rsvpForm = document.getElementById('rsvpForm');
+        const rsvpToast = document.getElementById('rsvpToast');
+        const rsvpToastMsg = document.getElementById('rsvpToastMsg');
+        const rsvpTableBody = document.getElementById('rsvpTableBody');
+        const responseCount = document.getElementById('responseCount');
+
+        let rsvpList = [
+            { name: "Rajesh & Suman Kumar", status: "yes", guests: "2", meal: "veg" }
+        ];
+
+        function renderRsvpTable() {
+            rsvpTableBody.innerHTML = '';
+            let counts = 0;
+            rsvpList.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = "text-stone-700 border-b border-gold-50/50";
+                
+                const statusBadge = item.status === 'yes' 
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-semibold">Accepts</span>`
+                    : `<span class="bg-rose-100 text-rose-800 text-xs px-2 py-0.5 rounded-full font-semibold">Declines</span>`;
+                
+                row.innerHTML = `
+                    <td class="py-2.5 font-medium">${item.name}</td>
+                    <td class="py-2.5">${statusBadge}</td>
+                    <td class="py-2.5">${item.guests}</td>
+                    <td class="py-2.5 capitalize">${item.meal === 'veg' ? 'Vegetarian' : item.meal}</td>
+                `;
+                rsvpTableBody.appendChild(row);
+                if (item.status === 'yes') {
+                    counts += parseInt(item.guests);
+                }
+            });
+            responseCount.innerText = `${counts} Attendee${counts !== 1 ? 's' : ''}`;
+        }
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('firstName').value;
+            const emailInput = document.getElementById('email').value;
+            const statusInput = document.querySelector('input[name="attendance"]:checked').value;
+            const guestsInput = document.getElementById('guests').value;
+            const mealInput = document.getElementById('mealPref').value;
+
+            // Push to mock array
+            rsvpList.push({
+                name: nameInput,
+                status: statusInput,
+                guests: statusInput === 'yes' ? guestsInput : '0',
+                meal: mealInput
+            });
+
+            // Display Toast Notice
+            rsvpToastMsg.innerText = statusInput === 'yes' 
+                ? `Wonderful! We've saved ${guestsInput} seat(s) for ${nameInput}. See you in Mumbai!`
+                : `Thank you for letting us know, ${nameInput}. You will be missed!`;
+            
+            rsvpToast.style.display = 'flex';
+            renderRsvpTable();
+
+            // Confetti burst on happy response
+            if (statusInput === 'yes') {
+                confetti({ particleCount: 60, spread: 60, origin: { y: 0.8 } });
+            }
+
+            // Clear Form
+            rsvpForm.reset();
+        });
+
+        // Digital Guestbook Logic
+        const wishForm = document.getElementById('wishForm');
+        const wishesContainer = document.getElementById('wishesContainer');
+
+        let guestbookWishes = [];
+
+        // Load wishes on boot
+        function loadWishes() {
+            const stored = localStorage.getItem('wedding_wishes_harita_shri');
+            if (stored) {
+                guestbookWishes = JSON.parse(stored);
+            } else {
+                // Pre-populate with high quality mock values
+                guestbookWishes = [
+                    { name: "Mahesh & Neeta Patel", message: "Wishing you both a lifetime of happiness, beautiful moments, and boundless love. Mumbai is waiting to cheer you on!", time: "2 hours ago" },
+                    { name: "Suresh Rawat", message: "Huge congratulations Harita and Shri Gay! Can't wait for the grand dinner at Taj!", time: "1 day ago" }
+                ];
+            }
+            renderWishes();
+        }
+
+        function renderWishes() {
+            wishesContainer.innerHTML = '';
+            guestbookWishes.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-stone-100 shadow-sm hover:border-gold-300 transition-all";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-stone-800 text-sm">${item.name}</h4>
+                        <span class="text-[10px] text-stone-400">${item.time}</span>
+                    </div>
+                    <p class="text-stone-600 text-xs leading-relaxed">"${item.message}"</p>
+                `;
+                wishesContainer.appendChild(card);
+            });
+        }
+
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const wName = document.getElementById('wishName').value;
+            const wMsg = document.getElementById('wishMessage').value;
+
+            const newWish = {
+                name: wName,
+                message: wMsg,
+                time: "Just now"
+            };
+
+            guestbookWishes.unshift(newWish);
+            localStorage.setItem('wedding_wishes_harita_shri', JSON.stringify(guestbookWishes));
+            
+            renderWishes();
+            wishForm.reset();
+
+            // Soft feedback bubble
+            confetti({ particleCount: 30, colors: ['#e2be6c', '#fff'] });
+        });
+
+        // Initialize On Load window elements
+        window.onload = function() {
+            resizeCanvas();
+            loadWishes();
+            renderRsvpTable();
+        };
+    </script>
+</body>
+</html>
